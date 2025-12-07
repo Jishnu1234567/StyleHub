@@ -1,0 +1,282 @@
+{% extends "recommender/base.html" %}
+
+{% block content %}
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #c9e8ea;
+    overflow-x: hidden;
+  }
+
+  .full-layout {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+  }
+
+  .left-panel {
+    width: 55%;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+     height: 650px;
+    background: url('https://images.squarespace-cdn.com/content/v1/6118381508c2d17140e1a80c/9e45bad4-2616-47c1-afd8-6fbc1bee8f92/london-commercial-photographer.jpg') no-repeat center center;
+    background-size: cover;
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: flex-start;
+    gap: 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 3rem;
+  }
+
+  
+
+  .hero-text {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #1f1f1f;
+  }
+
+  .hero-text h1 span {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #000;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+    color: #444;
+    max-width: 400px;
+    margin-top: 1rem;
+    line-height: 1.6;
+    
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .cta-buttons button {
+    padding: 0.8rem 1.8rem;
+    border: 2px solid #000;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-buy {
+    background: transparent;
+    color: #000;
+  }
+
+  .btn-buy:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .btn-preorder {
+    background: #000;
+    color: #fff;
+  }
+
+  .btn-preorder:hover {
+    background: #333;
+  }
+
+  .right-panel {
+    width: 45%;
+    height: 650px;
+    background: url('https://i.pinimg.com/originals/d2/6b/29/d26b297347d8a3e333dcd5764704aff3.jpg') no-repeat center center;
+    background-size: cover;
+    border-left: 8px solid #111;
+    position: relative;
+  }
+
+  .cart-wrapper {
+    margin-top: 4rem;
+  }
+
+  .cart-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem 0;
+  }
+
+  .cart-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    width: 260px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .cart-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .cart-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+  }
+
+  .cart-card-body {
+    padding: 1.2rem;
+  }
+
+  .cart-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.5rem;
+  }
+   .logo {
+      font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-family: 'Brush Script MT', cursive;
+      color: red;
+    }
+     
+
+  .cart-card-details {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  nav a {
+      margin: 0 15px;
+      color: #ff0707fb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a.active {
+      border-bottom: 2px solid #000;
+      padding-bottom: 2px;
+    }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .empty-cart {
+    font-size: 1.3rem;
+    color: #121111;
+    margin-top: 3rem;
+  }
+
+  @media(max-width: 768px) {
+    .full-layout {
+      flex-direction: column;
+    }
+    .left-panel, .right-panel {
+      width: 100%;
+      
+    }
+    .right-panel {
+      height: 300px;
+      border-left: none;
+      border-top: 8px solid #111;
+    }
+   
+
+    
+  }
+</style>
+
+<div class="full-layout">
+  <!-- LEFT SIDE (TEXT + NAV + CTA) -->
+  <div class="left-panel">
+     <header>
+         <a href="{% url 'dashboard' %}" class="active">
+    <div class="logo">StyleHub</div>
+    </a>
+    <nav>
+      <a href="{% url 'dashboard' %}" class="active">Home</a>
+      <a href="{% url 'trending' %}">Trending Style</a>
+     
+     
+    </nav>
+    </header>
+
+    <div class="hero-text">
+      <h1><span>Big</span> Fashion<br>Sale</h1>
+      <p>Fashion is a popular aesthetic expression at a particular time, place, and in a specific context — especially in clothing, footwear, lifestyle, and accessories.</p>
+
+      <div class="cta-buttons">
+         <a href="{% url 'profile' %}">
+        <button class="btn-buy">My Style!</button>
+        </a>
+        <a href="{% url 'recommend' %}">
+        <button class="btn-preorder">Be Stylish</button>
+        </a>
+      </div>
+    </div>
+
+ <!-- CART SECTION -->
+<div class="cart-wrapper">
+  {% if cart %}
+    <div class="text-end mb-3">
+      <form method="post" action="{% url 'clear_cart' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-sm">🗑️ Clear All Cart</button>
+      </form>
+    </div>
+
+    <div class="cart-grid">
+      {% for item in cart %}
+        <div class="cart-card">
+          <img src="{{ item.image }}" alt="{{ item.display_name }}" class="cart-img">
+          <div class="cart-card-body">
+            <div class="cart-card-title">{{ item.display_name }}</div>
+            <div class="cart-card-details">
+              Gender: {{ item.gender }}<br>
+              Usage: {{ item.usage }}<br>
+              Season: {{ item.season }}
+            </div>
+
+            <!-- Remove button -->
+            <form method="post" action="{% url 'remove_from_cart' item.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-danger btn-sm w-100">Remove</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-cart">🧺 Your cart is empty.</p>
+  {% endif %}
+</div>
+
+  </div>
+
+  <!-- RIGHT SIDE IMAGE -->
+  <div class="right-panel"></div>
+</div>
+{% endblock %}

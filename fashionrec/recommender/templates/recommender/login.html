@@ -1,0 +1,135 @@
+{% extends "recommender/base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/be6697156931367.636fcab150fff.png') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 40px 30px;
+      border-radius: 20px;
+      width: 350px;
+      text-align: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-family: 'Brush Script MT', cursive;
+    }
+
+    .sub-logo {
+      letter-spacing: 2px;
+      font-size: 0.9em;
+      margin-bottom: 30px;
+      color: #ccc;
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      font-size: 1.5em;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 40px 12px 40px;
+      border: none;
+      border-radius: 25px;
+      background: #fff;
+      color: #333;
+      font-size: 0.95em;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      font-size: 1.1em;
+    }
+
+    .input-group input::placeholder {
+      color: #aaa;
+    }
+
+    .signup-text {
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+
+    .signup-text a {
+      color: #fff;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff2d75;
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #e91e63;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">StyleHub</div>
+    <div class="sub-logo">WELCOME!</div>
+    <h2>User Login</h2>
+    
+    <form method="POST">
+      {% csrf_token %}
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" name="username" placeholder="Username" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" name="password" placeholder="Password" required />
+      </div>
+      <button class="login-btn" type="submit">LOGIN</button>
+      <div class="signup-text">New User? <a href="{% url 'register' %}">Sign Up</a></div>
+    </form>
+  </div>
+</body>
+</html>
+{% endblock %}

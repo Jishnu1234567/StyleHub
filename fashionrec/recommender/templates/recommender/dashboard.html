@@ -1,0 +1,159 @@
+{% extends "recommender/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    AOS.init({ once: true });
+  });
+</script>
+
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Navbar -->
+<header class="flex items-center justify-between p-6 bg-white shadow-md">
+  <div class="logo text-xl font-bold text-pink-600">StyleHub</div>
+  
+  <nav class="space-x-6 text-gray-700 font-medium hidden md:flex">
+    <a href="#" class="hover:text-pink-500">Home</a>
+    <a href="{% url 'trending' %}" class="hover:text-pink-500">Trending Styles</a>
+    <a href="{% url 'profile' %}" class="hover:text-pink-500">My Style</a>
+    <a href="{% url 'recommend' %}" class="hover:text-pink-500">Recommending</a>
+  </nav>
+
+  <div class="flex items-center space-x-4">
+    <a href="{% url 'view_cart' %}" class="flex items-center space-x-1 text-gray-700 hover:text-pink-500">
+      <i class="fas fa-shopping-bag"></i>
+      <span>My Account</span>
+    </a>
+    
+    <!-- Logout Button -->
+    <form method="POST" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600">
+        Logout
+      </button>
+    </form>
+  </div>
+</header>
+
+
+<!-- Hero Section -->
+<section class="flex flex-col md:flex-row items-center justify-between p-10 bg-gradient-to-r from-pink-200 via-pink-100 to-pink-300 rounded-xl shadow-lg" data-aos="fade-up">
+  <img 
+    src="https://t3.ftcdn.net/jpg/02/53/06/88/360_F_253068852_ukVpZ4QRpmVleLlwS4j8YgGwJXwk5fGq.jpg" 
+    alt="Model" 
+    class="w-100 mb-6 md:mb-0 rounded-xl shadow-md hover:scale-105 transition-transform duration-500"
+    data-aos="zoom-in"
+  >
+  
+  <div class="max-w-xl text-center md:text-left" data-aos="fade-left">
+    <h2 class="text-lg text-pink-700 font-medium tracking-wider">Trendy Collection’s</h2>
+    <h1 class="text-4xl font-extrabold text-gray-800 mt-2 leading-tight">HIGHEST QUALITY COLLECTION</h1>
+    <p class="text-gray-700 mt-4">Dress for the job you want, not the one you have. Explore our new collection!</p>
+
+    <div class="flex flex-wrap items-center justify-center md:justify-start mt-6 gap-4">
+      <a href="#" class="bg-white p-2 rounded-full shadow hover:scale-110 transition">
+        <img src="https://www.freeiconspng.com/uploads/facebook-logo-3.png" class="w-6 h-6">
+      </a>
+      <a href="#" class="bg-white p-2 rounded-full shadow hover:scale-110 transition">
+        <img src="https://tse4.mm.bing.net/th/id/OIP._prhy77px1yzGLFRfuPY-QHaHw?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" class="w-6 h-6">
+      </a>
+      <a href="#" class="bg-white p-2 rounded-full shadow hover:scale-110 transition">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.H836RvDYYgQZcZn0TC8qBAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" class="w-6 h-6">
+      </a>
+
+      <div class="ml-0 md:ml-8 flex items-center space-x-6 mt-4 md:mt-0">
+        <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+          <div class="text-2xl font-bold border-2 border-pink-500 px-4 py-1 rounded-lg bg-white shadow-md">50k</div>
+          <div class="text-sm text-gray-700 mt-1">Customers</div>
+        </div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="text-2xl font-bold bg-pink-600 text-white px-4 py-1 rounded-lg shadow-lg">8k</div>
+          <div class="text-sm text-pink-100 mt-1">Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Sections -->
+
+
+
+<!-- Category Cards -->
+<section class="p-10">
+ <h2 class="text-xl font-bold text-white mb-6">Premium Collections</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="bg-gray-900 text-white rounded-lg overflow-hidden shadow-md">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.OK0C5n50bsEZCvwkbK0VdwHaEF?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Women Gallery" class="w-full">
+      <div class="p-4">
+        <h3 class="text-xl font-semibold">Women Gallery</h3>
+        <a href="{% url 'trending' %}" class="text-green-400">Go now</a>
+      </div>
+    </div>
+    <div class="bg-gray-900 text-white rounded-lg overflow-hidden shadow-md">
+      <img src="https://img.freepik.com/premium-photo/man-wearing-trendy-high-quality-double-pocket-shirt-fashion-photography_758367-8300.jpg" alt="Fashion" class="w-full">
+      <div class="p-4">
+        <h3 class="text-xl font-semibold">Men's Fashion</h3>
+        <a href="{% url 'trending' %}" class="text-green-400">Shop now</a>
+      </div>
+      </div>
+    
+    <div class="bg-gray-900 text-white rounded-lg overflow-hidden shadow-md">  
+      <img src="https://static.vecteezy.com/system/resources/previews/027/110/333/large_2x/fashion-model-kids-free-photo.jpg" alt="Fashion" class="w-full">
+       <div class="p-4">
+      <h3 class="text-xl font-semibold py-2">Kids Collections</h3>
+     <a href="{% url 'trending' %}" class="text-green-400">Check now</a>
+      </div>
+      </div>
+      
+     <div class="bg-gray-900 text-white rounded-lg overflow-hidden shadow-md">
+        
+      <img src="https://static.vecteezy.com/system/resources/previews/013/528/701/non_2x/long-jump-modern-young-woman-in-sports-clothing-jumping-while-exercising-outdoors-photo.jpg" alt="Fashion" class="w-full">
+      <div class="p-4">
+        <h3 class="text-xl font-semibold">Sports</h3>
+        <a href="{% url 'trending' %}" class="text-green-400">Shop now</a>
+      </div>
+      </div>
+    
+  </div>
+</section>
+<style>
+    
+    body {
+      background: url('https://wallpaperaccess.com/full/1437671.jpg') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+    
+      
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-family: 'Brush Script MT', cursive;
+      color: red;
+    }
+          .right-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.2rem;
+    }
+
+     
+
+    }
+</style>
+
+</body>
+</html>
+{% endblock %}

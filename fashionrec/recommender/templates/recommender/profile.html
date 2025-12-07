@@ -1,0 +1,190 @@
+{% extends "recommender/base.html" %}
+{% block content %}
+<style>
+  body {
+    background: url('https://wallpaperaccess.com/full/5758639.jpg') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+  }
+  .login-container {
+    background-color: rgba(220, 16, 196, 0.9);
+    padding: 30px 20px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+    color: #fff;
+    margin: 40px auto;
+  }
+  .logo {
+   font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-family: 'Brush Script MT', cursive;
+      color: red;
+  }
+  .sub-logo {
+    letter-spacing: 1px;
+    font-size: 1em;
+    margin-bottom: 30px;
+    color: #f6f3f3;
+  }
+  .sub-logo1 {
+   font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-family: 'Brush Script MT', cursive;
+    color: #f6f3f3;
+  }
+  .input-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+  }
+  .input-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+    color: #f9f9f9;
+  }
+  .login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff2d75;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  .login-btn:hover {
+    background-color: #e91e63;
+  }
+  .signup-text {
+    margin-top: 15px;
+  }
+  .signup-text a {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .input-group select {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  color: #333;
+  font-size: 1em;
+}
+
+</style>
+
+<header class="flex items-center justify-between p-6 bg-white shadow-md">
+  <div class="logo"><a href="{% url 'dashboard' %}">StyleHub</a></div>
+</header>
+
+<div class="login-container">
+  <div class="sub-logo1">My Profile</div>
+  <div class="sub-logo">Update Your Info</div>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color: lime; font-weight: bold;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    {% if user_profile.body_type %}
+  <p>Detected Body Type: {{ user_profile.body_type }}</p>
+{% else %}
+  <p>Detecting body type...</p>
+{% endif %}
+
+    <div class="input-group">
+      <label>Age</label>
+      <input type="number" name="age" value="{{ profile.age|default:'' }}" required>
+    </div>
+
+<div class="input-group">
+  <label>Gender</label>
+  <select name="gender" id="genderSelect" required>
+    <option value="">-- Select Gender --</option>
+    <option value="Men" {% if profile.gender == "Men" %}selected{% endif %}>Men</option>
+    <option value="Women" {% if profile.gender == "Women" %}selected{% endif %}>Women</option>
+  </select>
+</div>
+
+<div class="input-group">
+  <label>Size</label>
+  <select name="size" id="sizeSelect" required>
+    <option value="">-- Select Size --</option>
+    {% if profile.size %}
+      <option value="{{ profile.size }}" selected>{{ profile.size }}</option>
+    {% endif %}
+  </select>
+</div>
+
+<script>
+  const genderSelect = document.getElementById("genderSelect");
+  const sizeSelect = document.getElementById("sizeSelect");
+
+  const sizes = {
+    Men: ["S", "M", "L", "XL", "XXL"],
+    Women: ["XS", "S", "M", "L", "XL"]
+  };
+
+  function updateSizes() {
+    const gender = genderSelect.value;
+    sizeSelect.innerHTML = '<option value="">-- Select Size --</option>';
+    if (sizes[gender]) {
+      sizes[gender].forEach(size => {
+        const option = document.createElement("option");
+        option.value = size;
+        option.text = size;
+        if ("{{ profile.size }}" === size) {
+          option.selected = true;
+        }
+        sizeSelect.appendChild(option);
+      });
+    }
+  }
+
+  genderSelect.addEventListener("change", updateSizes);
+
+  // Call once on page load
+  updateSizes();
+</script>
+
+    
+
+
+    <div class="input-group">
+      <label>Upload Body Image</label>
+      <input type="file" name="body_image" accept="image/*">
+    </div>
+
+    {% if profile.body_image %}
+      <div class="input-group">
+        <label>Current Body Image</label><br>
+        <img src="{{ profile.body_image.url }}" alt="Body Image" style="max-width: 100%; border-radius: 12px;">
+      </div>
+    {% endif %}
+
+    <button type="submit" class="login-btn">Update</button>
+  </form>
+
+  <div class="signup-text">
+    <a href="{% url 'dashboard' %}">Back to Home</a>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends "recommender/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="register-container animate__animated animate__fadeInUp">
+  <div class="logo">StyleHub</div>
+  <div class="sub-logo">FASHION THAT DEFINES YOU</div>
+  <h2>Create Your Stylish Account</h2>
+  <p class="description">Join the fashion revolution. Discover trends, set styles, and make a bold statement.</p>
+
+  <!-- ✅ Success and Error Messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-error">{{ form.non_field_errors }}</div>
+  {% endif %}
+  {% if profile_form.non_field_errors %}
+    <div class="alert alert-error">{{ profile_form.non_field_errors }}</div>
+  {% endif %}
+
+  <form method="POST" novalidate>
+    {% csrf_token %}
+
+    <!-- 🎯 User Fields -->
+    {% for field in form %}
+      {% if field.name != 'image' %}
+        <div class="input-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <p style="color: #ff9aa2; font-size: 0.75em;">{{ field.errors|striptags }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <!-- 🎯 Profile Fields (excluding image) -->
+    {% for field in profile_form %}
+      {% if field.name != 'image' %}
+        <div class="input-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <p style="color: #ff9aa2; font-size: 0.75em;">{{ field.errors|striptags }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <button class="register-btn" type="submit">SIGN UP</button>
+    <div class="signin-text">Already have an account? <a href="{% url 'login' %}">Login here</a></div>
+  </form>
+</div>
+
+<!-- 🔁 Auto-redirect on success -->
+<script>
+  const successMsg = document.querySelector(".alert-success");
+  if (successMsg) {
+    setTimeout(() => {
+      window.location.href = "{% url 'login' %}";
+    }, 2500);
+  }
+</script>
+
+<!-- 🧼 Scroll to top if error -->
+<script>
+  const errorMsg = document.querySelector(".alert-error");
+  if (errorMsg) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+<style>
+  .register-container {
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 30px 35px;
+    border-radius: 20px;
+    width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    color: white;
+    text-align: center;
+    animation: fadeInUp 1s ease;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    margin: 40px auto;
+  }
+
+  .logo {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin-bottom: 4px;
+    font-family: 'Brush Script MT', cursive;
+    color: #ff69b4;
+  }
+
+   body {
+      background: url('https://cdn.inspireuplift.com/seller/logo/1683624260_canva-beige-aesthetic-exclusive-fashion-wear-collection-clothing-banner-BZb4KkCdNP0.jpg') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+    
+      justify-content: center;
+      align-items: center;
+    }
+
+  .sub-logo {
+    letter-spacing: 2px;
+    font-size: 0.85em;
+    margin-bottom: 18px;
+    color: #ccc;
+  }
+
+  h2 {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+    color: #fff;
+  }
+
+  p.description {
+    font-size: 0.85em;
+    color: #e0e0e0;
+    margin-bottom: 18px;
+  }
+
+  .alert {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: 500;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .alert-success {
+    background-color: #4caf50;
+    color: white;
+  }
+
+  .alert-error {
+    background-color: #f44336;
+    color: white;
+  }
+
+  .input-group {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.8em;
+    margin-bottom: 4px;
+    color: #f1f1f1;
+  }
+
+  .input-group input,
+  .input-group select {
+    width: 100%;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 18px;
+    font-size: 0.85em;
+    background: #fff;
+    color: #333;
+  }
+
+  .register-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    border: none;
+    border-radius: 22px;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+    margin-top: 8px;
+  }
+
+  .register-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, #ff4b2b, #ff416c);
+  }
+
+  .signin-text {
+    margin-top: 12px;
+    font-size: 0.85em;
+  }
+
+  .signin-text a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+{% endblock %}
